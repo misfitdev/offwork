@@ -1,0 +1,21 @@
+{
+  "name": "offwork",
+  "version": "2.0.0",
+  "description": "Multi-tenant Slack PTO tracking on Cloudflare Workers",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:create": "wrangler d1 create pto-bot",
+    "db:migrate": "wrangler d1 execute pto-bot --file=src/schema.sql",
+    "db:migrate:local": "wrangler d1 execute pto-bot --local --file=src/schema.sql",
+    "types": "wrangler types",
+    "test": "vitest"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20240129.0",
+    "typescript": "^5.3.3",
+    "vitest": "^1.2.2",
+    "wrangler": "^3.25.0"
+  }
+}

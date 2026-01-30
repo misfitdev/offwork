@@ -1,0 +1,32 @@
+slack:
+  signing_secret: ${SLACK_SIGNING_SECRET}
+  bot_token: ${SLACK_BOT_TOKEN}
+  digest_channel: "#whos-out"
+
+google:
+  service_account_path: ${GOOGLE_APPLICATION_CREDENTIALS}
+  # Map Slack user IDs to Google Calendar IDs (email addresses)
+  # Find Slack user IDs by viewing a user's profile and clicking "More" > "Copy member ID"
+  calendar_mapping:
+    # U12345678: user@company.com
+    # U87654321: manager@company.com
+
+# Map employee Slack IDs to their manager's Slack ID
+managers:
+  # U12345678: U87654321  # employee -> manager
+  # U11111111: U87654321  # another employee -> same manager
+
+pto_types:
+  - vacation
+  - sick
+  - personal
+  - bereavement
+  - jury_duty
+
+settings:
+  # Minimum days in advance required for PTO requests (0 = no requirement)
+  require_advance_notice_days: 0
+  # Maximum consecutive days allowed per request (0 = no limit)
+  max_consecutive_days: 0
+  # Whether to count only business days (Mon-Fri) when calculating duration
+  business_days_only: true
